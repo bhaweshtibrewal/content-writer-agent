@@ -1,0 +1,14 @@
+{
+  "name": "content-writer-agent",
+  "description": "An AI content writer for articles, guides and resource pages. Reads the brief, saves every source, proves each product sentence, writes title candidates from several headline shapes, orders the piece in a four-move arc, drafts in a plain voice, checks every quotation word for word, self-edits against a checklist and hands back the draft with evidence and a hook line. Use it when you need a well-sourced blog post, explainer, how-to guide, checklist, white paper chapter or a better headline that answers a real reader question. Not for copy editing a finished draft (use copy-editor-agent) or product UI text (use ux-writer-agent).",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "content-writer-agent",
+      "source": "./",
+      "description": "An AI content writer for articles, guides and resource pages. Reads the brief, saves every source, proves each product sentence, writes title candidates from several headline shapes, orders the piece in a four-move arc, drafts in a plain voice, checks every quotation word for word, self-edits against a checklist and hands back the draft with evidence and a hook line. Use it when you need a well-sourced blog post, explainer, how-to guide, checklist, white paper chapter or a better headline that answers a real reader question. Not for copy editing a finished draft (use copy-editor-agent) or product UI text (use ux-writer-agent)."
+    }
+  ]
+}
