@@ -6,7 +6,7 @@ Brief: the filled example in `brief-template.md` (time tracking for small teams)
 
 ```text
 TITLE: How small teams track time without micromanaging
-DESCRIPTION: A weekly, outcome-first way to track time that team leads can run in ten minutes.
+DESCRIPTION: A weekly, outcome-first way for team leads to track time.
 1. The answer: track outcomes weekly by project; skip minute-level logs.
 2. Why daily logs fail for small teams (survey figure, sourced)
 3. The weekly method in four steps
@@ -39,7 +39,7 @@ exits 0.
 ```text
 Draft: drafts/time-tracking-small-teams.md
 Sources: sources/ (3 files, all saved with dates)
-Proof notes: 2 product sentences, both proven
+Proof notes: 2 sentences, each with its proof
 Hook line: Daily timesheets tell you who typed; weekly outcomes tell you what shipped.
 Open questions: the survey figure is from one vendor survey; Fact Checker Agent to verify before publish.
 ```
