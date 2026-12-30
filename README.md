@@ -1,25 +1,88 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Content Writer Agent: Sourced articles and guides with every product claim proved. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Content Writer Agent: Sourced articles and guides with every product claim proved. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Content Writer Agent: AI agent skill for Claude, ChatGPT and Gemini
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/content-writer-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/content-writer-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/content-writer-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/content-writer-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/content-writer-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/content-writer-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/content-writer-agent/SKILL.md)
+<h3>Never publish a quotation your own sources did not say.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/content-writer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of quote_check.py: one quotation is not in the saved survey and is reported missing, then the fixed draft passes." width="100%"></picture></p>
 
 </div>
 
 **Content Writer Agent** is a free, open-source AI agent skill. It writes sourced articles and guides: saves every source, proves product sentences, checks quotations and hands back evidence. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>A title the piece pays off</h3>
+
+<img align="right" src="assets/row-1.svg" alt="A title the piece pays off: quoted from the worked example" width="470">
+
+If the title promises steps the article has steps, and a number in the title needs its source in the piece.
+
+<br clear="all">
+
+<h3>A line to open with</h3>
+
+<img align="right" src="assets/row-2.svg" alt="A line to open with: quoted from the worked example" width="470">
+
+The hand-back includes a hook line, so the piece starts on its point.
+
+<br clear="all">
+
+<h3>Open questions are listed, not hidden</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Open questions are listed, not hidden: quoted from the worked example" width="470">
+
+A weak spot in a source goes on the hand-back with who should check it before publishing.
+
+<br clear="all">
+
+**What it won't do:** polishing a finished draft (use the [Copy Editor Agent](https://github.com/bhaweshtibrewal/copy-editor-agent)) or product screen text (use the [UX Writer Agent](https://github.com/bhaweshtibrewal/ux-writer-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The Content Writer agent turns a brief into a well-sourced draft.
+
+1. **Brief.** Writes one from a template when there is none, then confirms the question, claims and links still hold.
+2. **Research.** Primary sources first. Every source saved with the date.
+3. **Proof.** A proof note for every sentence about the product.
+4. **Outline and draft.** The answer first, then examples, limits and sources.
+5. **Quotation check.** `quote_check.py` matches every quotation character for character against the saved sources
+   and exits 1 on any miss.
+6. **Final check.** Returns the draft, sources, proof notes, a hook line and open questions.
+7. **Titles and arc.** Title candidates from several headline shapes and a four-move arc: where the reader is, what is new, why it matters and what to do next.
+8. **Batch writing from a digest.** Every specific not found in a primary source is flagged, and a claim is never
+   fixed by copying the digest.
+9. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/content-writer-agent.md`, detects what it can
+   and asks at most 5 questions with defaults (never a secret, never over your edits).
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/content-writer-agent
+cd content-writer-agent/examples
+python3 ../skills/content-writer-agent/scripts/quote_check.py draft.md --sources sources/
+python3 ../skills/content-writer-agent/scripts/quote_check.py fixed.md --sources sources/
+```
+
+</details>
 
 ## Quick install
 
@@ -45,22 +108,8 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
-
-The Content Writer agent turns a brief into a well-sourced draft.
-
-1. **Brief.** Writes one from a template when there is none, then confirms the question, claims and links still hold.
-2. **Research.** Primary sources first. Every source saved with the date.
-3. **Proof.** A proof note for every sentence about the product.
-4. **Outline and draft.** The answer first, then examples, limits and sources.
-5. **Quotation check.** `quote_check.py` matches every quotation character for character against the saved sources
-   and exits 1 on any miss.
-6. **Final check.** Returns the draft, sources, proof notes, a hook line and open questions.
-7. **Titles and arc.** Title candidates from several headline shapes and a four-move arc: where the reader is, what is new, why it matters and what to do next.
-8. **Batch writing from a digest.** Every specific not found in a primary source is flagged, and a claim is never
-   fixed by copying the digest.
-9. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/content-writer-agent.md`, detects what it can
-   and asks at most 5 questions with defaults (never a secret, never over your edits).
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
 ## First run
 
@@ -69,6 +118,28 @@ Install it and ask for a task. The first time, it looks for `.crew/profile.md` (
 asks at most 5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use
 the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only
 the name of an environment variable) and never overwrites a line you edited.
+
+## How it works
+
+1. The skill is one folder: `skills/content-writer-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers, customers, results or quotes.
+- A sentence you cannot prove is cut or flagged as an open question. It is never softened into something vague.
+- Write for the reader named in the brief, not for search engines. Search follows usefulness.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -96,22 +167,10 @@ Run the quotation check on drafts/pricing-guide.md against the sources folder an
 Give me five title options for this article from different headline shapes, then outline it in four moves.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/content-writer-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers, customers, results or quotes.
-- A sentence you cannot prove is cut or flagged as an open question. It is never softened into something vague.
-- Write for the reader named in the brief, not for search engines. Search follows usefulness.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -119,7 +178,7 @@ Content Writer Agent is one folder in the open Agent Skills format (`skills/cont
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install content-writer-agent@xtarvrse-skills` or copy `skills/content-writer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install content-writer-agent@bhaweshtibrewal` or copy `skills/content-writer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/content-writer-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -142,15 +201,20 @@ mkdir -p ~/.agents/skills && cp -R content-writer-agent/skills/content-writer-ag
 
 Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Content Writer Agent?
 
-Content Writer Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It writes sourced articles and guides: saves every source, proves product sentences, checks quotations and hands back evidence.
+Content Writer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes sourced articles and guides: saves every source, proves product sentences, checks quotations and hands back evidence.
 
 ### Is Content Writer Agent a Claude skill?
 
-Yes. Content Writer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Content Writer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Content Writer Agent work with ChatGPT and Gemini?
 
@@ -172,13 +236,18 @@ Run `npx skills add bhaweshtibrewal/content-writer-agent`. The other routes are 
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install content-writer-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install content-writer-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -210,6 +279,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -221,7 +295,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, tests, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -238,6 +312,8 @@ pip install skills-ref && agentskills validate skills/content-writer-agent   # t
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -257,4 +333,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Content Writer Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)

@@ -1,6 +1,6 @@
 {
   "name": "content-writer-agent",
-  "description": "An AI content writer for articles, guides and resource pages. Reads the brief, saves every source, proves each product sentence, writes title candidates from several headline shapes, orders the piece in a four-move arc, drafts in a plain voice, checks every quotation word for word, self-edits against a checklist and hands back the draft with evidence and a hook line. Use it when you need a well-sourced blog post, explainer, how-to guide, checklist, white paper chapter or a better headline that answers a real reader question. Not for copy editing a finished draft (use copy-editor-agent) or product UI text (use ux-writer-agent).",
+  "description": "Use when you need a blog post that answers a real question, a how-to guide, an explainer, a checklist resource, a white paper chapter, a better headline or a rewrite of an article that is vague and unsourced. Reads the brief, saves every source with its date and proves each sentence about your product. Writes title candidates, drafts in a plain voice and checks every quotation word for word against the saved sources. Hands back the draft with its evidence and a hook line. Not for polishing a finished draft (use copy-editor-agent) or for product screen text (use ux-writer-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "content-writer-agent",
       "source": "./",
-      "description": "An AI content writer for articles, guides and resource pages. Reads the brief, saves every source, proves each product sentence, writes title candidates from several headline shapes, orders the piece in a four-move arc, drafts in a plain voice, checks every quotation word for word, self-edits against a checklist and hands back the draft with evidence and a hook line. Use it when you need a well-sourced blog post, explainer, how-to guide, checklist, white paper chapter or a better headline that answers a real reader question. Not for copy editing a finished draft (use copy-editor-agent) or product UI text (use ux-writer-agent)."
+      "description": "Use when you need a blog post that answers a real question, a how-to guide, an explainer, a checklist resource, a white paper chapter, a better headline or a rewrite of an article that is vague and unsourced. Reads the brief, saves every source with its date and proves each sentence about your product. Writes title candidates, drafts in a plain voice and checks every quotation word for word against the saved sources. Hands back the draft with its evidence and a hook line. Not for polishing a finished draft (use copy-editor-agent) or for product screen text (use ux-writer-agent)."
     }
   ]
 }

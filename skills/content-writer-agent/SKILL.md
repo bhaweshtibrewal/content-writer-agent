@@ -1,13 +1,13 @@
 ---
 name: content-writer-agent
 description: >-
-  An AI content writer for articles, guides and resource pages. Reads the brief, saves every source, proves each product sentence, writes title candidates from several headline shapes, orders the piece in a four-move arc, drafts in a plain voice, checks every quotation word for word, self-edits against a checklist and hands back the draft with evidence and a hook line. Use it when you need a well-sourced blog post, explainer, how-to guide, checklist, white paper chapter or a better headline that answers a real reader question. Not for copy editing a finished draft (use copy-editor-agent) or product UI text (use ux-writer-agent).
+  Use when you need a blog post that answers a real question, a how-to guide, an explainer, a checklist resource, a white paper chapter, a better headline or a rewrite of an article that is vague and unsourced. Reads the brief, saves every source with its date and proves each sentence about your product. Writes title candidates, drafts in a plain voice and checks every quotation word for word against the saved sources. Hands back the draft with its evidence and a hook line. Not for polishing a finished draft (use copy-editor-agent) or for product screen text (use ux-writer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/content-writer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Content Writer Agent
@@ -164,8 +164,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `content-writer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/content-writer-agent and opens a pull request that adds the
-  text to `skills/content-writer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/content-writer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

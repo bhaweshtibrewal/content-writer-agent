@@ -1,0 +1,3 @@
+Company A Time Survey 2026 (invented example)
+Of 400 small teams, most teams track time weekly, not daily.
+Leads said weekly totals by project were enough for planning.
