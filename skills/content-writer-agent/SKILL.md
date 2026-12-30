@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/content-writer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Content Writer Agent
@@ -112,6 +112,11 @@ Agent before publish. A paraphrase never wears quote marks.
 - A sources list with saved copies or archived links.
 - Proof notes for every product sentence.
 - A hook line and a list of open questions.
+
+## What the script does not see
+
+`quote_check.py` checks that the words are in a saved source, not who said them or if the context is fair.
+It does not see quotes under three words (it counts them), quotes in `<q>` or `<blockquote>` tags or quotes in reported speech.
 
 ## Quality checklist
 

@@ -2,6 +2,18 @@
 
 All notable changes to Content Writer are listed here. Versions follow semantic versioning.
 
+## v0.4.1
+
+Fixes to `quote_check.py`. Some of these gave a false "all good", so run it again on drafts you passed before.
+
+- Fixed: an invented quote that wrapped over a line was not seen at all. Quotes may now wrap, and line breaks match spaces.
+- Fixed: quotes in single, low-high or angle marks were not seen. They are checked now.
+- Fixed: a block quote was checked line by line, so a changed short line passed. The whole block is now one quote.
+- Fixed: a quote that was opened and never closed was skipped without a word. It is named and the exit code is 1.
+- Fixed: part of a word counted as a match. Only whole words match now.
+- Fixed: an empty draft or a sources folder with nothing to read passed. That is now exit 2. Files it cannot read, such as a PDF, are named.
+- Fixed: a true quote from a page saved as HTML was reported missing because of codes such as `&rsquo;` or tags inside the sentence.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.
