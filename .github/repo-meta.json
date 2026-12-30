@@ -1,6 +1,6 @@
 {
   "description": "Content Writer Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It reads the brief, saves every source, proves each product sentence, writes title candidates from several headline shapes, orders the piece in a four-move arc, drafts in a plain voice. Apache-2.0.",
-  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/content-writer-agent/",
   "topics": [
     "content-writing",
     "blog-writing",
