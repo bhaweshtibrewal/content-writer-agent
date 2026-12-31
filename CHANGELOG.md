@@ -2,6 +2,10 @@
 
 All notable changes to Content Writer are listed here. Versions follow semantic versioning.
 
+## Unreleased
+
+- Fixed: `number_check.py` stopped with an error on Python 3.9, the Python that comes with a Mac.
+
 ## v0.5.2
 
 - The page has a new title: "Content Writer: articles worth reading, with facts you can prove". What it runs in stands in the first line under it.

@@ -166,6 +166,14 @@ def same(f, by):
     return hits
 
 
+class _After:
+    def __lt__(self, other):
+        return False
+
+
+AFTER = _After()
+
+
 def rounded(f, values):
     """Source figures that give this one when rounded the way it is written."""
     if f["kind"] == "date":
@@ -173,7 +181,8 @@ def rounded(f, values):
     v = max(f["values"])
     if v < 11 and f["step"] == 1 and f["kind"] == "number":
         return []
-    near = values[bisect.bisect_left(values, v - f["step"] / 2, key=lambda x: x[0]):bisect.bisect_right(values, v + f["step"] / 2, key=lambda x: x[0])]
+    # bisect takes a key only from Python 3.10 on. A (size,) sorts before every (size, figure), a (size, AFTER) behind it.
+    near = values[bisect.bisect_left(values, (v - f["step"] / 2,)):bisect.bisect_right(values, (v + f["step"] / 2, AFTER))]
     return [h for s, h in near if s != v and (h[0]["kind"] == "percent") == (f["kind"] == "percent")]
 
 
