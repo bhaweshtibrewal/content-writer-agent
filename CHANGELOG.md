@@ -2,9 +2,10 @@
 
 All notable changes to Content Writer are listed here. Versions follow semantic versioning.
 
-## Unreleased
+## v0.6.0
 
 - Fixed: `number_check.py` stopped with an error on Python 3.9, the Python that comes with a Mac.
+- The README, `SKILL.md` and `AGENTS.md` point to the whole AI crew without a number, so they stay true when an agent joins.
 
 ## v0.5.2
 
