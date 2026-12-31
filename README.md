@@ -19,23 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Content Writer Agent** is a free, open-source AI agent skill. It writes sourced articles and guides: saves every source, proves product sentences, checks quotations and hands back evidence. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Content Writer Agent** is a free, open-source AI agent skill. It writes sourced articles and guides from what only you know and looks up every number and every quotation of a draft in the sources you saved. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**A drop from 66 to 38 is not 58%.** Before you publish, every number in your draft is looked up in the sources you saved and
-the sums are done again:
-
-```text
-$ python3 ../../skills/content-writer-agent/scripts/number_check.py draft.md --sources sources/
-NOT FOUND   58%  (line 4)  change from 66 to 38 = -42.4%; 38 of 66 = 57.6%
-            you wrote: Returns fell from 66 parcels in October to 38 in November, a drop of 58%
-NOT FOUND   72%  (line 9)
-            you wrote: In a survey 72% of riders said that they measure their frame
-```
-
-Shortened, from `examples/shop/`. And before it writes, it asks for three things only you know: a number of your own, something that
-failed and one real case.
 
 <h3>A title the piece pays off</h3>
 
@@ -46,11 +32,6 @@ If the title promises steps the article has steps, and a number in the title nee
 <br clear="all">
 
 **What it won't do:** polishing a finished draft (use the [Copy Editor Agent](https://github.com/bhaweshtibrewal/copy-editor-agent)) or product screen text (use the [UX Writer Agent](https://github.com/bhaweshtibrewal/ux-writer-agent)).
-
-**What the script does not see:** `quote_check.py` checks that the words are in a saved source, not who said them or if the context is fair.
-It does not see quotes under three words (it counts them), quotes in `<q>` or `<blockquote>` tags or quotes in reported speech.
-`number_check.py` finds a figure in a source line. It does not know if the source is right. Amounts in words and month names
-are read in English only and it reads no PDF.
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
@@ -70,6 +51,25 @@ The Content Writer agent turns a brief into a well-sourced draft.
    fixed by copying the digest.
 10. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/content-writer-agent.md`, detects what it can
    and asks at most 3 questions with defaults (never a secret, never over your edits).
+
+**A drop from 66 to 38 is not 58%.** Before you publish, every number in your draft is looked up in the sources you saved and
+the sums are done again:
+
+```text
+$ python3 ../../skills/content-writer-agent/scripts/number_check.py draft.md --sources sources/
+NOT FOUND   58%  (line 4)  change from 66 to 38 = -42.4%; 38 of 66 = 57.6%
+            you wrote: Returns fell from 66 parcels in October to 38 in November, a drop of 58%
+NOT FOUND   72%  (line 9)
+            you wrote: In a survey 72% of riders said that they measure their frame
+```
+
+Shortened, from `examples/shop/`. And before it writes, it asks for three things only you know: a number of your own, something that
+failed and one real case.
+
+**What the script does not see:** `quote_check.py` checks that the words are in a saved source, not who said them or if the context is fair.
+It does not see quotes under three words (it counts them), quotes in `<q>` or `<blockquote>` tags or quotes in reported speech.
+`number_check.py` finds a figure in a source line. It does not know if the source is right. Amounts in words and month names
+are read in English only and it reads no PDF.
 
 </details>
 
@@ -215,7 +215,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Content Writer Agent?
 
-Content Writer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes sourced articles and guides: saves every source, proves product sentences, checks quotations and hands back evidence.
+Content Writer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes sourced articles and guides from what only you know and looks up every number and every quotation of a draft in the sources you saved.
 
 ### Is Content Writer Agent a Claude skill?
 
