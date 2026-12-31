@@ -5,7 +5,7 @@
 Content Writer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/content-writer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.1. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/content-writer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 
@@ -25,6 +25,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/content-writer-agen
 - [research-and-sources.md](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/skills/content-writer-agent/references/research-and-sources.md): reference the skill loads on demand
 - [self-check.md](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/skills/content-writer-agent/references/self-check.md): reference the skill loads on demand
 - [headlines-and-arc.md](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/skills/content-writer-agent/references/headlines-and-arc.md): reference the skill loads on demand
+- [number_check.py](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/skills/content-writer-agent/scripts/number_check.py): standard-library script the skill runs
 
 ## Install
 

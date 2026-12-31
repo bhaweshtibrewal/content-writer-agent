@@ -42,6 +42,15 @@ def test_cli_exit_codes():
             assert qc.main([str(t / "bad.md"), "--sources", str(t / "sources")]) == 1
 
 
+def test_a_book_length_draft_is_quick():
+    import time
+    para = 'He said "most teams track time weekly, not daily" and the teams\' plan isn\'t \'a quick fix today\' at all. '
+    for draft in (para * 7000, "'tis the plan " * 40000):
+        start = time.time()
+        qc.check(draft, {"s.txt": SOURCE})
+        assert time.time() - start < 10, len(draft)
+
+
 def _in_empty_dir(body):
     import os
     import tempfile

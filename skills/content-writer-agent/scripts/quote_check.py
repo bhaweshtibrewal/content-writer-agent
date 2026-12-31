@@ -13,6 +13,7 @@ Exit 0 when every quotation is found, 1 when any is missing or a quote mark is n
 checked (a missing or empty draft, no readable source).
 """
 import argparse
+import bisect
 import html
 import re
 import sys
@@ -38,6 +39,7 @@ OPENING = re.compile(rf'[{LD}{LOWD}{LA}](?=\S)|(?<!\w)"(?=\w)')
 SINGLE = [(re.compile(rf"(?<!\w){LOWS}(?=\S)"), re.compile(LS), LOWS),
           (re.compile(rf"(?<!\w){LS}(?=\S)"), re.compile(rf"(?<=\S){RS}(?!\w)"), LS),
           (re.compile(r"(?<!\w)'(?=\S)"), re.compile(r"(?<=\S)'(?!\w)"), None)]
+LOWER_NEXT = re.compile(r"\s+[a-z]")
 BLOCK = re.compile(r"(?:^[ \t]*>[^\n]*(?:\n|\Z))+", re.M)
 TAG = re.compile(r"</?(a|abbr|b|cite|code|em|i|mark|q|s|small|span|strong|sub|sup|u)\b[^>]*>|<[^>]+>", re.I)
 
@@ -58,20 +60,41 @@ def normalise(text):
 def _single(text):
     """Spans in single quote marks. A plural's apostrophe (teams' plan) is not taken for the closing mark if a later one fits."""
     for opening, closing, again in SINGLE:
-        pos = 0
+        pos, limits = 0, [-1, -1 if again else len(text)]
         while True:
             start = opening.search(text, pos)
             if not start:
                 break
-            end = text.find("\n\n", start.end())
-            stop = text.find(again, start.end()) if again else -1
-            end = min(e for e in (end, stop, len(text)) if e >= 0)
-            marks = list(closing.finditer(text, start.end(), end))
-            while len(marks) > 1 and text[marks[0].start() - 1] in "sS" and re.match(r"\s+[a-z]", text[marks[0].end():]):
-                marks.pop(0)
-            if marks:
-                yield start.start(), marks[0].end(), text[start.end():marks[0].start()]
-            pos = marks[0].end() if marks else start.end()
+            for i, mark in enumerate(("\n\n", again)):  # where the search stops, looked up again only once it is passed
+                if mark and limits[i] < start.end():
+                    limits[i] = text.find(mark, start.end())
+                    limits[i] = len(text) if limits[i] < 0 else limits[i]
+            found = None
+            for found in closing.finditer(text, start.end(), min(limits)):
+                if not (text[found.start() - 1] in "sS" and LOWER_NEXT.match(text, found.end())):
+                    break
+            if found:
+                yield start.start(), found.end(), text[start.end():found.start()]
+            pos = found.end() if found else max(start.end(), min(limits))
+
+
+class Outer:
+    """The outermost spans so far, sorted and never crossing. Lookups by bisect keep a book-length draft quick."""
+
+    def __init__(self):
+        self.starts, self.ends = [], []
+
+    def touching(self, start, end):
+        return bisect.bisect_right(self.ends, start), bisect.bisect_left(self.starts, end)
+
+    def crossed(self, start, end):
+        """True when a span overlaps this one without lying wholly inside it."""
+        lo, hi = self.touching(start, end)
+        return lo < hi and (self.starts[lo] < start or self.ends[hi - 1] > end)
+
+    def add(self, start, end):
+        lo, hi = self.touching(start, end)
+        self.starts[lo:hi], self.ends[lo:hi] = [start], [end]
 
 
 def scan(draft):
@@ -86,16 +109,27 @@ def scan(draft):
         return "\n" * m.group(0).count("\n")
 
     text = BLOCK.sub(take, draft.replace("\r\n", "\n"))
-    spans = []
+    spans, kept = [], Outer()
     for rx in DOUBLE:
         for m in rx.finditer(text):
-            if not any(a < m.end() and m.start() < b and not (m.start() <= a and b <= m.end()) for a, b, _ in spans):
+            if not kept.crossed(m.start(), m.end()):
                 spans.append((m.start(), m.end(), m.group(1)))
+                kept.add(m.start(), m.end())
     spans += list(_single(text))
-    outer = [s for s in spans if not any(o is not s and o[0] <= s[0] and s[1] <= o[1] and o[:2] != s[:2] for o in spans)]
-    outer = sorted({s[:2]: s for s in outer}.values())
-    lost = [fold(text[m.start():m.start() + 60]) for m in OPENING.finditer(text)
-            if not any(a <= m.start() < b for a, b, _ in outer)]
+    outer, reach = [], -1
+    for s in sorted({s[:2]: s for s in spans}.values(), key=lambda s: (s[0], -s[1])):
+        if s[1] > reach:  # not wholly inside an earlier span
+            outer.append(s)
+            reach = s[1]
+    starts, high = [s[0] for s in outer], []
+    for s in outer:
+        high.append(max(s[1], high[-1] if high else 0))
+
+    def inside(pos):
+        i = bisect.bisect_right(starts, pos) - 1
+        return i >= 0 and pos < high[i]
+
+    lost = [fold(text[m.start():m.start() + 60]) for m in OPENING.finditer(text) if not inside(m.start())]
     return blocks, [fold(s[2]) for s in outer], lost
 
 
@@ -128,9 +162,16 @@ def load_sources(folder, skipped=None):
 
 def found_in(needle, text):
     """Whole words only, so "the plan" is not found inside "breathe planet"."""
-    before = r"(?<!\w)" if needle[:1].isalnum() else ""
-    after = r"(?!\w)" if needle[-1:].isalnum() else ""
-    return re.search(before + re.escape(needle) + after, text) is not None
+    word = re.compile(r"\w")
+    at = text.find(needle)
+    while at >= 0:
+        end = at + len(needle)
+        cut_before = needle[:1].isalnum() and at > 0 and word.match(text[at - 1])
+        cut_after = needle[-1:].isalnum() and end < len(text) and word.match(text[end])
+        if not cut_before and not cut_after:
+            return True
+        at = text.find(needle, at + 1)
+    return False
 
 
 def _bare(lines):

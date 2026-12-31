@@ -1,0 +1,2 @@
+Carrier B price list (invented example), read on 2026-12-28
+Return parcel up to 2 kg: 4.90 euros. Return parcel up to 5 kg: 6.40 euros.

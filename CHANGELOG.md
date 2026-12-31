@@ -2,6 +2,16 @@
 
 All notable changes to Content Writer are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `number_check.py` looks up every number, percentage and date of a draft in the saved sources, prints the source line
+  and does the sums again. "From 66 to 38, a drop of 58%" is named, with the right result. Tests included.
+- New: three questions before the outline (a number of your own, something that failed, one real case). The answers are saved
+  as a source, so both scripts check them.
+- Changed: `quote_check.py` took 53 seconds on a draft of 700 KB with everything in one paragraph. It takes about one.
+- `SKILL.md` is shorter and gives a first result before it asks anything.
+- New example: `examples/shop/`, with invented figures.
+
 ## v0.4.1
 
 Fixes to `quote_check.py`. Some of these gave a false "all good", so run it again on drafts you passed before.
