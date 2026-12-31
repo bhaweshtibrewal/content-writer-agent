@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Content Writer Agent: Sourced articles and guides with every product claim proved. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Content Writer Agent: Never publish a number or a quotation your own sources do not hold. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Content Writer Agent: AI agent skill for Claude, ChatGPT and Gemini
 
-<h3>Never publish a quotation your own sources did not say.</h3>
+<h3>Never publish a number or a quotation your own sources do not hold.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of quote_check.py: one quotation is not in the saved survey and is reported missing, then the fixed draft passes." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of number_check.py: a drop is wrongly worked out, two more figures are in no source and the rest are traced to a line." width="100%"></picture></p>
 
 </div>
 
@@ -23,11 +23,43 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+<h3>Every sum is shown</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Every sum is shown: a captured run" width="470">
+
+A figure that follows from two others is shown with its sum, so you read that line once more.
+
+<br clear="all">
+
+<h3>Invented quotations are caught</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Invented quotations are caught: a captured run" width="470">
+
+Each quotation is looked up in the sources you saved, word for word.
+
+<br clear="all">
+
+<h3>Three things only you know</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Three things only you know: quoted from the worked example" width="470">
+
+Before the outline it asks for your number, your failure and one real case. A vague answer is asked again.
+
+<br clear="all">
+
 <h3>A title the piece pays off</h3>
 
-<img align="right" src="assets/row-1.svg" alt="A title the piece pays off: quoted from the worked example" width="470">
+<img align="right" src="assets/row-4.svg" alt="A title the piece pays off: quoted from the worked example" width="470">
 
 If the title promises steps the article has steps, and a number in the title needs its source in the piece.
+
+<br clear="all">
+
+<h3>Open questions are listed, not hidden</h3>
+
+<img align="right" src="assets/row-5.svg" alt="Open questions are listed, not hidden: quoted from the worked example" width="470">
+
+A weak spot goes on the hand-back, so you decide with open eyes.
 
 <br clear="all">
 
@@ -81,12 +113,11 @@ wrapped. To repeat them:
 
 ```bash
 git clone https://github.com/bhaweshtibrewal/content-writer-agent
-cd content-writer-agent/examples
-python3 ../skills/content-writer-agent/scripts/quote_check.py draft.md --sources sources/
-python3 ../skills/content-writer-agent/scripts/quote_check.py fixed.md --sources sources/
-cd shop
+cd content-writer-agent/examples/shop
 python3 ../../skills/content-writer-agent/scripts/number_check.py draft.md --sources sources/
-python3 ../../skills/content-writer-agent/scripts/number_check.py fixed.md --sources sources/
+python3 ../../skills/content-writer-agent/scripts/number_check.py fixed.md --sources sources/ | tail -1
+cd "$(git rev-parse --show-toplevel)/examples"
+python3 ../skills/content-writer-agent/scripts/quote_check.py draft.md --sources sources/
 ```
 
 </details>
