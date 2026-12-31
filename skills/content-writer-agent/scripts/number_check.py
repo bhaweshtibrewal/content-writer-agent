@@ -2,7 +2,8 @@
 """Trace every figure in a draft to a line in a saved source and redo the sums. Standard library only, no network.
 
 Percentages, money, dates, years and plain numbers are read in the ways people write them: 1,234.50 and 1.234,50,
-35 % and 35 percent, 1.2 million and 1,200,000, 3 May 2026 and 2026-05-03.
+35 % and 35 percent, 1.2 million and 1,200,000, 3 May 2026 and 2026-05-03. The draft itself and a copy of it never count as a
+source. An older version of the draft in the sources folder does count: keep drafts out of it.
 
 Usage:
   python3 number_check.py draft.md --sources sources/
@@ -71,7 +72,7 @@ def clean(text):
     text = text.replace("\r\n", "\n")
     text = re.sub(r"\A---\n.*?\n---\n", blank, text, flags=re.S)
     text = re.sub(r"^(```|~~~).*?^\1", blank, text, flags=re.S | re.M)
-    text = re.sub(r"`[^`\n]*`|\]\([^)\n]*\)|https?://[^\s)>\]]+|<!--.*?-->|<[^>\n]+>|\[\^?\d+\]|\b24/7\b", blank, text, flags=re.S)
+    text = re.sub(r"`[^`\n]*`|\]\([^)\n]{0,2000}\)|https?://[^\s)>\]]+|<!--(?:(?!<!--).)*?-->|<[^<>\n]+>|\[\^?\d+\]|\b24/7\b", blank, text, flags=re.S)
     return re.sub(r"^[ \t]*(?:#+[ \t]*)?\d{1,3}[.)](?=[ \t])", blank, text, flags=re.M)
 
 
@@ -129,10 +130,10 @@ def sentence(text, start, end):
     return max(0, start - 600) + a, end + (b.start() if b else min(600, len(text) - end))
 
 
-def read_sources(folder, skipped=None):
-    """Lines of each source with their figures."""
+def read_sources(folder, skipped=None, draft=None):
+    """Lines of each source with their figures. The draft itself is no source."""
     lines = []
-    for path, text in qc.load_sources(folder, skipped).items():
+    for path, text in qc.load_sources(folder, skipped, draft).items():
         name = Path(path).relative_to(folder).as_posix()
         for no, line in enumerate(text.splitlines(), 1):
             found = figures(line)
@@ -250,30 +251,30 @@ def main(argv=None):
         print("draft file and sources folder must both exist", file=sys.stderr)
         return 2
     skipped = []
-    draft, lines = qc.read_text(a.draft), read_sources(a.sources, skipped)
+    draft, lines = qc.read_text(a.draft), read_sources(a.sources, skipped, a.draft)
     if skipped:
-        print(f"not read, no text file: {', '.join(skipped)}. Save the text of these as .txt")
+        qc.say(f"not read, no text file: {', '.join(skipped)}. Save the text of these as .txt")
     if not draft.strip():
-        print(f"nothing was checked: {a.draft} is empty")
+        qc.say(f"nothing was checked: {a.draft} is empty")
         return 2
     rows, small, in_words = check(draft, lines)
     for r in sorted(rows, key=lambda r: ORDER.index(r["status"])):
         ok = r["status"] == "OK"
         note = r["source"]["where"] if ok else r["note"]
-        print(f"{r['status']:<10}  {r['text']}  (line {r['line']})" + (f"  {note}" if note else ""))
+        qc.say(f"{r['status']:<10}  {r['text']}  (line {r['line']})" + (f"  {note}" if note else ""))
         if not ok:
-            print(f"            you wrote: {r['sentence'][:110]}")
+            qc.say(f"            you wrote: {r['sentence'][:110]}")
             if r["source"]:
-                print(f"            {r['source']['where']}: {r['source']['line'][:110]}")
+                qc.say(f"            {r['source']['where']}: {r['source']['line'][:110]}")
     if small:
         print("Small numbers in no source, count them yourself: " + ", ".join(f"{t} (line {n})" for n, t in small))
     if in_words:
         print("Amounts in words, not looked up: " + ", ".join(f"{t} (line {n})" for n, t in in_words))
     if not rows:
-        print(f"nothing was checked: no figure to look up in {a.draft}")
+        qc.say(f"nothing was checked: no figure to look up in {a.draft}")
         return 2
     counts = {s: sum(r["status"] == s for r in rows) for s in ORDER}
-    print(f"{len(rows)} figure(s) in {a.draft}: " + ", ".join(f"{n} {s.lower()}" for s, n in counts.items() if n)
+    qc.say(f"{len(rows)} figure(s) in {a.draft}: " + ", ".join(f"{n} {s.lower()}" for s, n in counts.items() if n)
           + ("" if lines else f". No source under {a.sources} holds a figure"))
     return 1 if counts["NOT FOUND"] else 0
 

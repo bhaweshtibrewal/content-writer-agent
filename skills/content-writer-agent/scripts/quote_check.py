@@ -3,7 +3,8 @@
 
 A quotation is text inside quote marks with at least --min-words words, or a Markdown block quote ("> ..."). Straight
 and curly double and single marks, low-high marks and angle marks count. It may wrap over a line: line breaks and
-runs of spaces match one space. Each one is searched in every text file under the sources folder.
+runs of spaces match one space. Each one is searched in every text file under the sources folder. The draft itself and a
+copy of it never count as a source. An older version of the draft in that folder does count: keep drafts out of it.
 
 Usage:
   python3 quote_check.py draft.md --sources sources/
@@ -17,6 +18,7 @@ import bisect
 import html
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 TEXT_SUFFIXES = {".txt", ".md", ".html", ".htm", ".csv", ".json", ".xml", ""}
@@ -41,7 +43,7 @@ SINGLE = [(re.compile(rf"(?<!\w){LOWS}(?=\S)"), re.compile(LS), LOWS),
           (re.compile(r"(?<!\w)'(?=\S)"), re.compile(r"(?<=\S)'(?!\w)"), None)]
 LOWER_NEXT = re.compile(r"\s+[a-z]")
 BLOCK = re.compile(r"(?:^[ \t]*>[^\n]*(?:\n|\Z))+", re.M)
-TAG = re.compile(r"</?(a|abbr|b|cite|code|em|i|mark|q|s|small|span|strong|sub|sup|u)\b[^>]*>|<[^>]+>", re.I)
+TAG = re.compile(r"</?(a|abbr|b|cite|code|em|i|mark|q|s|small|span|strong|sub|sup|u)\b[^<>]*>|<[^<>]+>", re.I)
 
 
 def fold(text):
@@ -144,8 +146,14 @@ def read_text(path):
     return raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", errors="replace")
 
 
-def load_sources(folder, skipped=None):
-    texts = {}
+def say(text):
+    """Text from a draft or a source on the screen: no control codes and no invisible characters."""
+    print("".join(c for c in text if c == "\n" or unicodedata.category(c) not in ("Cc", "Cf", "Cs")))
+
+
+def load_sources(folder, skipped=None, draft=None):
+    """{path: text}. draft is the path of the draft: that file and a copy of it are no source, and it is said."""
+    texts, own = {}, fold(read_text(draft)) if draft else ""
     for p in sorted(Path(folder).rglob("*")):
         if not p.is_file() or p.name.startswith("."):
             continue
@@ -154,6 +162,9 @@ def load_sources(folder, skipped=None):
                 skipped.append(p.name)
             continue
         text = read_text(p)
+        if draft and (p.samefile(draft) or (own and fold(text) == own)):
+            say(f"left out, it is the draft itself: {p}")
+            continue
         if p.suffix.lower() in MARKUP:  # what a reader sees: entities decoded, inline tags gone, other tags a space
             text = html.unescape(TAG.sub(lambda m: "" if m.group(1) else " ", text)) + "\n\n" + html.unescape(text)
         texts[str(p)] = text
@@ -215,26 +226,26 @@ def main(argv=None):
         print("draft file and sources folder must both exist", file=sys.stderr)
         return 2
     skipped = []
-    draft, sources = read_text(a.draft), load_sources(a.sources, skipped)
+    draft, sources = read_text(a.draft), load_sources(a.sources, skipped, a.draft)
     if skipped:
-        print(f"not read, no text file: {', '.join(skipped)}. Save the text of these as .txt")
+        say(f"not read, no text file: {', '.join(skipped)}. Save the text of these as .txt")
     if not draft.strip():
-        print(f"nothing was checked: {a.draft} is empty")
+        say(f"nothing was checked: {a.draft} is empty")
         return 2
     if not any(t.strip() for t in sources.values()):
-        print(f"nothing was checked: no readable text under {a.sources}")
+        say(f"nothing was checked: no readable text under {a.sources}")
         return 2
     results = check(draft, sources, a.normalise, a.min_words)
     missing = [q for q, hit in results if not hit]
     for q, hit in results:
-        print(f"{'ok     ' if hit else 'MISSING'} \"{q[:80]}\"" + (f"  ({hit})" if hit else ""))
+        say(f"{'ok     ' if hit else 'MISSING'} \"{q[:80]}\"" + (f"  ({hit})" if hit else ""))
     blocks, spans, lost = scan(draft)
     for q in lost:
-        print(f"UNCLOSED quote mark, not checked: {q}")
+        say(f"UNCLOSED quote mark, not checked: {q}")
     short = [q for q in spans + [fold(' '.join(b)) for b in blocks] if len(q.split()) < a.min_words]
     if short:
-        print(f"{len(short)} quoted span(s) under {a.min_words} words not checked")
-    print(f"{len(results)} quotation(s), {len(missing)} not found in {a.sources}")
+        say(f"{len(short)} quoted span(s) under {a.min_words} words not checked")
+    say(f"{len(results)} quotation(s), {len(missing)} not found in {a.sources}")
     return 1 if missing or lost else 0
 
 

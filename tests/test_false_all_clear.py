@@ -91,3 +91,37 @@ def test_nothing_checked_is_exit_2():
 def test_skipped_files_and_short_spans_are_named():
     code, text = run('We call it "time boxing".', sources={"s.txt": SOURCE, "report.pdf": b"%PDF"})
     assert code == 0 and "report.pdf" in text and "1 quoted span(s) under 3 words not checked" in text, text
+
+
+# Found by an independent review on 2026-12-31.
+def test_the_draft_is_never_its_own_source():
+    import number_check as nc
+    with tempfile.TemporaryDirectory() as tmp:
+        t = pathlib.Path(tmp)
+        body = 'He said "this is a made up quote" about 4,711 orders.\n'
+        (t / "draft.md").write_text(body)
+        (t / "copy.txt").write_text(body.replace("\n", "\r\n"))
+        (t / "s.txt").write_text("nothing here")
+        for main in (qc.main, nc.main):
+            for draft in (t / "draft.md", t / "." / "draft.md"):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    code = main([str(draft), "--sources", str(t)])
+                said = out.getvalue()
+                assert code == 1 and said.count("left out, it is the draft itself") == 2 and ("MISSING" in said or "NOT FOUND" in said), said
+
+
+def test_a_page_full_of_open_brackets_is_quick():
+    import time
+    import number_check as nc
+    start = time.monotonic()
+    for bad in ("<", "<a ", "<!--", "]("):
+        run('He said "most teams track time".', sources={"p.html": bad * 50_000, "s.txt": SOURCE})
+        nc.clean(bad * 50_000)
+    assert time.monotonic() - start < 10
+    assert run('He said "a b c d e".', sources={"p.html": '<p class="x">a b <b>c</b> d<br/>e</p>'})[0] == 0
+
+
+def test_text_of_a_file_does_not_steer_the_screen():
+    said = run('He said "one\x1b[2J two‮ three".')[1]
+    assert "MISSING" in said and "\x1b" not in said and "‮" not in said, repr(said)

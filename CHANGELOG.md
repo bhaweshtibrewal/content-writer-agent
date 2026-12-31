@@ -2,6 +2,13 @@
 
 All notable changes to Content Writer are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- Fixed: when the draft lay in the sources folder, for example with `--sources .`, it counted as its own source. Every invented quotation and every figure was then found and the exit code was 0. `quote_check.py` and `number_check.py` leave the draft and a copy of it out now and say so. If your draft lies beside its sources, run both checks again.
+- Not seen: an older version of the draft in the sources folder still counts as a source. Keep drafts out of it.
+- Fixed: a saved page with many open brackets took many seconds to read. It is quick now.
+- Fixed: text from a draft or a source could carry codes that change your terminal. They are left out now.
+
 ## v0.5.0
 
 - New: `number_check.py` looks up every number, percentage and date of a draft in the saved sources, prints the source line
