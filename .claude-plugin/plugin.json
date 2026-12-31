@@ -1,7 +1,7 @@
 {
   "name": "content-writer-agent",
   "description": "Use when you need a blog post that answers a real question, a how-to guide, an explainer, a checklist resource, a white paper chapter, a better headline or a rewrite of an article that is vague and unsourced. Starts from three things only you know, saves every source with its date and proves each sentence about your product. Then two scripts check the draft: every quotation word for word and every number, percentage and date against the saved sources, with the sums redone. Hands back the draft with its evidence and a hook line. Not for polishing a finished draft (use copy-editor-agent) or for product screen text (use ux-writer-agent).",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

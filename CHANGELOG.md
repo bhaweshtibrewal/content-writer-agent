@@ -2,6 +2,12 @@
 
 All notable changes to Content Writer are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- The page has a new title: "Content Writer: articles worth reading, with facts you can prove". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.1
 
 - Fixed: when the draft lay in the sources folder, for example with `--sources .`, it counted as its own source. Every invented quotation and every figure was then found and the exit code was 0. `quote_check.py` and `number_check.py` leave the draft and a copy of it out now and say so. If your draft lies beside its sources, run both checks again.
