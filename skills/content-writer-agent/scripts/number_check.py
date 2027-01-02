@@ -32,18 +32,24 @@ MONTH = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|au
 DATES = [re.compile(r"\b(?P<y>(?:19|20)\d\d)-(?P<m>\d\d)-(?P<d>\d\d)(?!\d)"),
          re.compile(rf"\b(?P<d>\d{{1,2}})(?:st|nd|rd|th)?\s+(?P<m>{MONTH})(?:,?\s+(?P<y>(?:19|20)\d\d))?\b", re.I),
          re.compile(rf"\b(?P<m>{MONTH})\s+(?P<d>\d{{1,2}})(?:st|nd|rd|th)?(?!\d)(?:,?\s+(?P<y>(?:19|20)\d\d))?\b", re.I)]
-SCALE = {"k": 3, "thousand": 3, "m": 6, "mn": 6, "million": 6, "bn": 9, "b": 9, "billion": 9, "lakh": 5, "crore": 7}
+SCALE = {"k": 3, "thousand": 3, "m": 6, "mn": 6, "million": 6, "bn": 9, "b": 9, "billion": 9, "lakh": 5, "crore": 7,
+         "lakhs": 5, "crores": 7, "hundred": 2, "trillion": 12, "tn": 12}
+UNITS = ("one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen"
+         "|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety")
+SCALES = "thousand|million|billion|trillion|hundred|lakhs?|crores?|mn|bn|tn"
 CURRENCY = "$" + "".join(chr(c) for c in (0x20AC, 0xA3, 0x20B9, 0xA5))
 SPACES = "[" + "".join(chr(c) for c in (0x20, 0xA0, 0x202F, 0x2009)) + "]"
 NUMBER = re.compile(
-    rf"(?<![\w.,])(?P<cur>[{CURRENCY}]{SPACES}?)?(?P<n>\d{{1,3}}(?:{SPACES}\d{{3}})+(?!\d)(?:[.,]\d+)?|\d+(?:[.,']\d+)*)"
-    rf"(?:{SPACES}?(?P<pct>%|percent\b|per{SPACES}cent\b|pct\b)|-?{SPACES}?(?P<scale>thousand|million|billion|lakh|crore|mn|bn)\b"
-    rf"|(?P<short>[kmb])(?!\w)|[^\W\d_]{{1,4}})?(?![\w])", re.I)
+    r"(?:(?<![\w.,])|(?<=\b(?:EUR|USD|GBP|INR|CHF|AED|SGD|AUD|CAD|JPY))|(?<=\bRs\.)|(?<=\bRs))"
+    rf"(?P<cur>[{CURRENCY}]{SPACES}?)?(?P<n>\d{{1,3}}(?:{SPACES}\d{{3}})+(?!\d)(?:[.,]\d+)?|\d+(?:[.,']\d+)*|(?<![a-z])\.\d+)"
+    rf"(?:(?:{SPACES}|\n)?(?P<pct>%|percent\b|per{SPACES}cent\b|pct\b)|-?(?:{SPACES}|\n)?(?P<scale>(?:{SCALES})(?:[\s-](?:{SCALES}))*)\b(?P<rest>(?<=hundred)(?:[\s-](?:and\s+)?(?:{UNITS}))+\b)?"
+    rf"|(?P<short>[kmb]|{SPACES}(?-i:[KMB]))(?!\w)|[^\W\d_]{{1,4}})?(?![\w])", re.I)
 IN_WORDS = re.compile(r"\b(?:half|a third|two thirds|a quarter|three quarters|twice|double[ds]?|tripled?|most|majority|dozens?|hundreds|thousands|millions"
                       r"|(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)(?:-\w+)?"
                       r"\s+(?:percent|per cent|times|hours?|minutes?|days?|weeks?|months?|years?|people|teams|customers|companies))\b", re.I)
 
 
+EMPHASIS = re.compile(r"(?<![^\W_])(?<!_)_{1,2}(?=[^\s_])|(?<=[^\s_])_{1,2}(?![^\W_])(?!_)")  # the marks of _35%_ and __35%__
 CHANGE = re.compile(r"\W*\b(?:up|down|drop(?:ped|s)?|f[ae]ll(?:en|s)?|r[io]se[sn]?|grew|grow(?:n|s|th)?|increased?|decreased?|gain(?:ed)?"
                     r"|cut|reduc\w+|more|less|fewer|higher|lower|faster|slower)\b(?! of the| of all)", re.I)
 ORDER = ("NOT FOUND", "LOOK", "WORKED OUT", "ROUNDED", "OK")
@@ -72,13 +78,13 @@ def clean(text):
     text = text.replace("\r\n", "\n")
     text = re.sub(r"\A---\n.*?\n---\n", blank, text, flags=re.S)
     text = re.sub(r"^(```|~~~).*?^\1", blank, text, flags=re.S | re.M)
-    text = re.sub(r"`[^`\n]*`|\]\([^)\n]{0,2000}\)|https?://[^\s)>\]]+|<!--(?:(?!<!--).)*?-->|<[^<>\n]+>|\[\^?\d+\]|\b24/7\b", blank, text, flags=re.S)
+    text = re.sub(r"`[^`\n]*`|\]\([^)\n]{0,2000}\)|https?://[^\s)>\]]+|<!--(?:(?!<!--).)*?-->|</?[a-zA-Z][^<>\n]*>|\[\^?\d+\]|\b24/7\b", blank, text, flags=re.S)
     return re.sub(r"^[ \t]*(?:#+[ \t]*)?\d{1,3}[.)](?=[ \t])", blank, text, flags=re.M)
 
 
 def figures(text):
     """Figures in order: start, end, shown text, kind and values."""
-    out, taken = [], qc.Outer()
+    out, taken, text = [], qc.Outer(), EMPHASIS.sub(lambda m: " " * len(m.group(0)), text)
     for rx in DATES:
         for m in rx.finditer(text):
             lo, hi = taken.touching(*m.span())
@@ -100,12 +106,15 @@ def figures(text):
             i += 1
         if i < len(dates) and dates[i][0] < m.end():
             continue
-        power = SCALE.get((m["scale"] or m["short"] or "").lower(), 0)
+        scale = (m["scale"] or m["short"] or "").casefold().replace(chr(0x131), "i").replace(chr(0x307), "")  # a dotless or dotted i
+        power = sum(SCALE[w] for w in re.findall(r"[a-z]+", scale))  # 12 lakh crore is 5 + 7 zeros
         values = {v * (Decimal(10) ** power) for v in readings(m["n"])}
+        if m["rest"]:  # 3 hundred eighty: not read, so it can match nothing
+            values = {Decimal(-1)}
         kind = "percent" if m["pct"] else "money" if m["cur"] else "number"
         change = CHANGE.search(text[max(0, m.start() - 30):m.start()].rsplit(".", 1)[-1]) or CHANGE.match(text[m.end():m.end() + 14])
-        out.append({"at": m.start(), "end": m.end(), "text": qc.fold(m.group(0)), "kind": kind, "values": values, "change": bool(change),
-                    "step": step(m["n"], power, kind)})
+        out.append({"at": m.start(), "end": m.end(), "text": qc.fold(m.group(0)), "kind": kind, "values": values, "change": bool(change), "cur": (m["cur"] or "").strip(),
+                    "step": Decimal(0) if m["rest"] else step(m["n"], power, kind)})
     return sorted(out, key=lambda f: f["at"])
 
 
@@ -151,6 +160,11 @@ def index(lines):
     return by
 
 
+def other_money(f, h):
+    """$1,234 is not the same figure as 1,234 with another currency sign."""
+    return bool(f.get("cur") and h.get("cur") and f["cur"] != h["cur"])
+
+
 def same(f, by):
     """Source lines that carry this figure."""
     hits = []
@@ -158,7 +172,7 @@ def same(f, by):
         if f["kind"] == "date":
             hits += [h for k, hs in by.items() if isinstance(k, tuple) and k[1:] == v[1:] and None in (k[0], v[0]) or k == v for h in hs]
             continue
-        hits += [h for h in by.get(v, []) if (h[0]["kind"] == "percent") <= (f["kind"] == "percent")]
+        hits += [h for h in by.get(v, []) if (h[0]["kind"] == "percent") <= (f["kind"] == "percent") and not other_money(f, h[0])]
         if f["kind"] == "percent":
             hits += [h for h in by.get(v / 100, []) if h[0]["kind"] == "number"]
         elif v == v.to_integral_value() and 1900 <= v <= 2099:
@@ -183,7 +197,7 @@ def rounded(f, values):
         return []
     # bisect takes a key only from Python 3.10 on. A (size,) sorts before every (size, figure), a (size, AFTER) behind it.
     near = values[bisect.bisect_left(values, (v - f["step"] / 2,)):bisect.bisect_right(values, (v + f["step"] / 2, AFTER))]
-    return [h for s, h in near if s != v and (h[0]["kind"] == "percent") == (f["kind"] == "percent")]
+    return [h for s, h in near if s != v and (h[0]["kind"] == "percent") == (f["kind"] == "percent") and not other_money(f, h[0])]
 
 
 def sums(a, b):

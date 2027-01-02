@@ -2,6 +2,13 @@
 
 All notable changes to Content Writer are listed here. Versions follow semantic versioning.
 
+## v0.6.2
+
+- `number_check.py` reads the whole scale: lakhs, crores, trillion, hundred thousand, lakh crore and `3.5 M`. Before, 12 lakhs against a source with 12 crores was OK, because only the 12 was read.
+- `$1,234` against a source with the same number in euros is no longer OK.
+- Figures it skipped without a word are now checked: `_35%_` in italics, `Rs.1,500`, `EUR150`, `.5%` and a figure between `<` and `>` such as "<10% of orders and >50% of shops".
+- A figure whose "million" or "percent" stands on the next line of the draft is read as one figure. Before, it was NOT FOUND.
+
 ## v0.6.1
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.
